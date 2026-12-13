@@ -1,7 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
+import { dependencies } from '../package.json';
 
 const engines = {
-  polyfill: 'Polyfill 0.10.0-rc.1',
+  polyfill: `Polyfill ${dependencies['navigator.locks']}`,
   native: 'Native Web Locks',
 } as const;
 

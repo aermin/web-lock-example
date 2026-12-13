@@ -1,6 +1,6 @@
 # Web Locks playground
 
-Open the [live playground](https://www.aermin.top/web-lock-example/). By default it loads the published `navigator.locks@0.10.0-rc.1` polyfill. To compare results, open [Native Web Locks](https://www.aermin.top/web-lock-example/?engine=native) in a browser that implements the API. Each mode uses its own resource name. Keep all tabs in the same mode for a shared-lock experiment.
+Open the [live playground](https://www.aermin.top/web-lock-example/). By default it loads the `navigator.locks` polyfill and shows its version in the engine badge. To compare results, open [Native Web Locks](https://www.aermin.top/web-lock-example/?engine=native) in a browser that implements the API. Each mode uses its own resource name. Keep all tabs in the same mode for a shared-lock experiment.
 
 ## Try two readers and a writer
 
@@ -11,7 +11,7 @@ Open the [live playground](https://www.aermin.top/web-lock-example/). By default
 
 You can also try **Cancel request** on a pending writer, **Try if available** while another tab holds the lock, and **Steal lock** to see the former holder report `AbortError`. The event log belongs to the current tab. The snapshot comes from `navigator.locks.query()` and shows the demo resource across tabs.
 
-The polyfill mode removes the native Web Locks getter in this demo document before loading the package. The browser’s normal API is available in native mode. Use HTTPS or localhost, with writable IndexedDB and localStorage. Close tabs running an older version of this demo before testing the release candidate.
+The polyfill mode removes the native Web Locks getter in this demo document before loading the package. The browser’s normal API is available in native mode. Use HTTPS or localhost, with writable IndexedDB and localStorage. Close tabs running an older version of this demo before starting a new experiment.
 
 ## Run locally
 
