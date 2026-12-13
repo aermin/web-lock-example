@@ -1,46 +1,35 @@
-# Getting Started with Create React App
+# Web Locks playground
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Open the [live playground](https://www.aermin.top/web-lock-example/). By default it loads the published `navigator.locks@0.10.0-rc.1` polyfill. To compare results, open [Native Web Locks](https://www.aermin.top/web-lock-example/?engine=native) in a browser that implements the API. Each mode uses its own resource name. Keep all tabs in the same mode for a shared-lock experiment.
 
-## Available Scripts
+## Try two readers and a writer
 
-In the project directory, you can run:
+1. Click **Open another tab** twice. Click **Hold shared** in each of the first two tabs.
+2. In the third tab, click **Hold exclusive**. The snapshot should show two held readers and one pending writer.
+3. Click **Release lock** in the first tab. The writer should still be pending. Release the second reader and the writer should become the only holder.
+4. Release the writer. Both snapshot counts should return to zero.
 
-### `npm start`
+You can also try **Cancel request** on a pending writer, **Try if available** while another tab holds the lock, and **Steal lock** to see the former holder report `AbortError`. The event log belongs to the current tab. The snapshot comes from `navigator.locks.query()` and shows the demo resource across tabs.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+The polyfill mode removes the native Web Locks getter in this demo document before loading the package. The browser’s normal API is available in native mode. Use HTTPS or localhost, with writable IndexedDB and localStorage. Close tabs running an older version of this demo before testing the release candidate.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Run locally
 
-### `npm test`
+Use Node 20–24 and install the pinned dependencies with `npm ci`. Run `npm start` and open the URL printed by the development server.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Run the browser tests
 
-### `npm run build`
+With Python 3 available to serve the production build, run:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```sh
+npx playwright install chromium
+npm run e2e
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+To use an installed Chrome binary, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to its full path. The tests open independent tabs in the same browser context and operate the demo through its controls.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+To test the deployed site with the same suite, run:
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+```sh
+DEMO_BASE_URL=https://www.aermin.top/web-lock-example/ npx playwright test
+```
